@@ -8,6 +8,10 @@
 
 <style>
 
+/* =======================
+   BASE STYLES
+======================= */
+
 *{
     margin:0;
     padding:0;
@@ -25,10 +29,9 @@ body{
     line-height:1.6;
 }
 
-header{
-    min-height:100vh;
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-}
+/* =======================
+   NAVBAR
+======================= */
 
 nav{
     display:flex;
@@ -38,6 +41,7 @@ nav{
     position:sticky;
     top:0;
     background:rgba(15,23,42,0.95);
+    z-index:1000;
 }
 
 .logo{
@@ -55,11 +59,19 @@ nav ul{
 nav a{
     color:white;
     text-decoration:none;
-    transition:.3s;
 }
 
 nav a:hover{
     color:#38bdf8;
+}
+
+/* =======================
+   HERO
+======================= */
+
+header{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
 }
 
 .hero{
@@ -74,29 +86,31 @@ nav a:hover{
 
 .hero h1{
     font-size:4rem;
-    margin-bottom:10px;
 }
 
 .hero h2{
     color:#38bdf8;
-    margin-bottom:20px;
+    margin:10px 0;
 }
 
 .hero p{
     max-width:800px;
-    font-size:1.1rem;
 }
 
 .btn{
     display:inline-block;
     margin-top:25px;
     background:#38bdf8;
-    color:white;
-    text-decoration:none;
+    color:black;
     padding:12px 25px;
     border-radius:8px;
     font-weight:bold;
+    text-decoration:none;
 }
+
+/* =======================
+   SECTIONS
+======================= */
 
 section{
     padding:80px 8%;
@@ -109,79 +123,127 @@ section h2{
     font-size:2.5rem;
 }
 
+/* =======================
+   PROJECTS (AAA UPGRADE)
+======================= */
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:#1e293b;
+    border-radius:18px;
+    overflow:hidden;
+    transition:0.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 50px rgba(56,189,248,0.25);
+}
+
+.project-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:18px;
+}
+
+.project-content h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.project-content p{
+    color:#cbd5e1;
+    font-size:0.95rem;
+    margin:10px 0;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.tags span{
+    background:#0f172a;
+    border:1px solid #334155;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.project-links{
+    margin-top:15px;
+}
+
+.project-links a{
+    display:inline-block;
+    background:#38bdf8;
+    color:black;
+    padding:8px 14px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.project-links a:hover{
+    background:#0ea5e9;
+}
+
+/* =======================
+   OTHER SECTIONS (SIMPLE)
+======================= */
+
 .cards{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
+    gap:20px;
 }
 
 .card{
     background:#1e293b;
-    padding:25px;
-    border-radius:15px;
-    transition:.3s;
+    padding:20px;
+    border-radius:12px;
 }
 
-.card:hover{
-    transform:translateY(-5px);
-}
-
-.card h3{
-    margin-bottom:10px;
-}
-
-.timeline-item{
-    background:#1e293b;
-    margin-bottom:20px;
-    padding:25px;
-    border-radius:15px;
-}
-
-.timeline-item ul{
-    margin-top:10px;
-    padding-left:20px;
-}
-
-.highlight-list{
-    max-width:800px;
-    margin:auto;
-}
-
-.highlight-list li{
-    margin-bottom:10px;
-}
-
-.contact{
-    text-align:center;
-}
-
-.contact p{
-    margin:10px 0;
-}
+/* =======================
+   FOOTER
+======================= */
 
 footer{
-    background:#020617;
     text-align:center;
     padding:30px;
-    margin-top:40px;
+    background:#020617;
 }
+
+/* =======================
+   RESPONSIVE
+======================= */
 
 @media(max-width:768px){
+    .hero h1{
+        font-size:2.5rem;
+    }
 
-.hero h1{
-    font-size:2.5rem;
-}
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
 
-nav{
-    flex-direction:column;
-    gap:15px;
-}
-
-nav ul{
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
 }
 
 </style>
@@ -193,291 +255,154 @@ nav ul{
 
 <nav>
 <div class="logo">Haseeb Amjid</div>
-
 <ul>
+<li><a href="#projects">Projects</a></li>
 <li><a href="#about">About</a></li>
 <li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
 <li><a href="#experience">Experience</a></li>
-<li><a href="#highlights">Highlights</a></li>
-<li><a href="#resume">Resume</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
 
 <div class="hero">
-
 <h1>Haseeb Amjid</h1>
-
 <h2>Senior Unity Game Developer</h2>
-
 <p>
-5+ years of professional experience developing Android and iOS games using Unity and C#.
-Specialized in gameplay programming, UI systems, Firebase integration, monetization,
-performance optimization, and cross-platform deployment.
+5+ years experience in Unity, C#, mobile game development, gameplay systems,
+UI, Firebase, Ads monetization, and cross-platform deployment.
 </p>
 
-<a href="#projects" class="btn">View My Projects</a>
-
+<a href="#projects" class="btn">View My Work</a>
 </div>
 
 </header>
 
-<section id="about">
-
-<h2>About Me</h2>
-
-<p>
-Senior Unity Game Developer with extensive experience creating mobile games,
-gameplay systems, UI implementations, and performance-optimized applications.
-
-Worked professionally at Funsol Technologies and eConceptions, developing
-commercial games for Android and iOS platforms.
-
-Experienced in Firebase, App Store deployment, monetization SDKs,
-cross-platform development, and delivering client-focused game solutions.
-</p>
-
-</section>
-
-<section id="skills">
-
-<h2>Technical Skills</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>Unity Development</h3>
-<p>
-Unity 3D, Gameplay Programming,
-Animation, Timeline,
-Cinemachine, Physics,
-UI Systems
-</p>
-</div>
-
-<div class="card">
-<h3>Programming</h3>
-<p>
-C#, OOP,
-SOLID Principles,
-Design Patterns,
-Debugging
-</p>
-</div>
-
-<div class="card">
-<h3>Services & SDKs</h3>
-<p>
-Firebase,
-AdMob,
-MAX,
-LevelPlay,
-Yandex Ads,
-CAS AI
-</p>
-</div>
-
-<div class="card">
-<h3>Platforms</h3>
-<p>
-Android,
-iOS,
-Xcode,
-CocoaPods,
-App Store Connect,
-Google Play Console
-</p>
-</div>
-
-</div>
-
-</section>
+<!-- ===================== PROJECTS ===================== -->
 
 <section id="projects">
 
 <h2>Featured Projects</h2>
 
-<div class="cards">
+<div class="project-grid">
 
-<div class="card">
-<h3>🏏 Cricket Legends</h3>
-<p>
-Developed batting and bowling systems,
-match flow, player statistics,
-UI systems and gameplay optimization.
-</p>
+<div class="project-card">
+<img src="https://via.placeholder.com/600x350?text=Bus+Simulator">
+<div class="project-content">
+<h3>🚌 City Coach Bus Simulator</h3>
+<div class="tags">
+<span>Unity</span><span>C#</span><span>AI Traffic</span>
+</div>
+<p>Realistic bus driving with passenger system, AI traffic and missions.</p>
+<div class="project-links">
+<a href="https://play.google.com/store/apps/details?id=com.city.coach.bus.driver.simulator.duty" target="_blank">Play Store</a>
+</div>
+</div>
 </div>
 
-<div class="card">
-<h3>🎯 Shooting Games</h3>
-<p>
-Implemented shooting mechanics,
-weapon systems,
-score management,
-effects and gameplay systems.
-</p>
+<div class="project-card">
+<img src="https://via.placeholder.com/600x350?text=Army+Truck">
+<div class="project-content">
+<h3>🚛 Army Truck Driver</h3>
+<div class="tags">
+<span>Unity</span><span>Physics</span><span>Simulation</span>
+</div>
+<p>Military cargo transport with off-road driving challenges.</p>
+<div class="project-links">
+<a href="https://play.google.com/store/apps/details?id=com.gamesorbit.army.truck.driver" target="_blank">Play Store</a>
+</div>
+</div>
 </div>
 
-<div class="card">
-<h3>🧩 3 Tile Match</h3>
-<p>
-Puzzle game featuring tile matching,
-animations,
-level progression and game logic.
-</p>
+<div class="project-card">
+<img src="https://via.placeholder.com/600x350?text=Flight+Simulator">
+<div class="project-content">
+<h3>✈️ Airplane Flight Simulator</h3>
+<div class="tags">
+<span>Unity</span><span>Flight Physics</span><span>Cinemachine</span>
+</div>
+<p>Advanced flight mechanics with takeoff & landing systems.</p>
+<div class="project-links">
+<a href="https://play.google.com/store/apps/details?id=com.gamesorbit.airplane.flight.simulator" target="_blank">Play Store</a>
+</div>
+</div>
 </div>
 
-<div class="card">
-<h3>🔤 Word Search</h3>
-<p>
-Grid-based puzzle game with
-dynamic word generation and
-multiple gameplay modes.
-</p>
+<div class="project-card">
+<img src="https://via.placeholder.com/600x350?text=Cargo+Transport">
+<div class="project-content">
+<h3>🚚 Wood Cargo Transporter</h3>
+<div class="tags">
+<span>Unity</span><span>Physics</span><span>AI</span>
 </div>
-
-<div class="card">
-<h3>🎲 Carrom Game</h3>
-<p>
-Physics-based board game with
-turn-based gameplay and
-multiplayer-style mechanics.
-</p>
+<p>Cargo delivery system with truck mechanics and missions.</p>
+<div class="project-links">
+<a href="https://play.google.com/store/apps/details?id=com.gamesorbit.wood.cargo.transporter" target="_blank">Play Store</a>
+</div>
+</div>
 </div>
 
 </div>
 
 </section>
+
+<!-- ===================== ABOUT ===================== -->
+
+<section id="about">
+<h2>About Me</h2>
+<div class="cards">
+<div class="card">
+<p>
+Senior Unity Developer with experience in mobile games, gameplay systems,
+optimization, Firebase integration, ads SDKs, and publishing to Play Store & App Store.
+</p>
+</div>
+</div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="cards">
+<div class="card">Unity 3D, C#, OOP, SOLID</div>
+<div class="card">Firebase, AdMob, MAX, LevelPlay</div>
+<div class="card">Android & iOS Deployment</div>
+<div class="card">UI Systems, Gameplay Systems</div>
+</div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
 
 <section id="experience">
-
-<h2>Professional Experience</h2>
-
-<div class="timeline-item">
-
-<h3>Senior Unity Developer</h3>
-
-<p><strong>eConceptions Pvt Ltd</strong> | Feb 2025 – Present</p>
-
-<ul>
-<li>Developed client-based Unity projects.</li>
-<li>Designed gameplay systems and UI.</li>
-<li>Implemented game features and mechanics.</li>
-<li>Maintained multiple production projects.</li>
-</ul>
-
+<h2>Experience</h2>
+<div class="cards">
+<div class="card">
+<strong>eConceptions</strong><br>Senior Unity Developer (2025 - Present)
 </div>
-
-<div class="timeline-item">
-
-<h3>Senior Unity Developer (iOS)</h3>
-
-<p><strong>Funsol Technologies</strong> | Aug 2023 – Jan 2025</p>
-
-<ul>
-<li>Developed and deployed iOS games.</li>
-<li>Worked with Xcode and CocoaPods.</li>
-<li>Managed App Store deployments.</li>
-<li>Integrated monetization SDKs.</li>
-</ul>
-
+<div class="card">
+<strong>Funsol Technologies</strong><br>iOS Unity Developer (2023 - 2025)
 </div>
-
-<div class="timeline-item">
-
-<h3>Unity Developer (Android)</h3>
-
-<p><strong>Funsol Technologies</strong> | Dec 2020 – Aug 2023</p>
-
-<ul>
-<li>Developed Android mobile games.</li>
-<li>Implemented Firebase integrations.</li>
-<li>Integrated third-party SDKs.</li>
-<li>Worked on multiple commercial projects.</li>
-</ul>
-
+<div class="card">
+<strong>Funsol Technologies</strong><br>Android Unity Developer (2020 - 2023)
 </div>
-
+</div>
 </section>
 
-<section id="highlights">
-
-<h2>Technical Highlights</h2>
-
-<div class="highlight-list">
-
-<ul>
-
-<li>✔ 5+ Years Professional Unity Experience</li>
-
-<li>✔ Android & iOS Game Development</li>
-
-<li>✔ Firebase Integration</li>
-
-<li>✔ App Store & Google Play Deployment</li>
-
-<li>✔ AdMob, MAX, LevelPlay Integration</li>
-
-<li>✔ Gameplay Systems Development</li>
-
-<li>✔ Object Pooling & Optimization</li>
-
-<li>✔ Multiplayer & Turn-Based Systems</li>
-
-<li>✔ Cross-Platform Development</li>
-
-<li>✔ Performance Profiling & Debugging</li>
-
-</ul>
-
-</div>
-
-</section>
-
-<section id="resume">
-
-<h2>Resume</h2>
-
-<div class="contact">
-
-<p>Download my latest resume.</p>
-
-<a href="resume.pdf" class="btn" target="_blank">
-Download Resume
-</a>
-
-</div>
-
-</section>
+<!-- ===================== CONTACT ===================== -->
 
 <section id="contact">
-
 <h2>Contact</h2>
-
-<div class="contact">
-
-<p>📍 Islamabad, Pakistan</p>
-
-<p>📧 haseebamjid99@gmail.com</p>
-
-<p>📱 +92 311 5809080</p>
-
-<p>
-GitHub:
-github.com/haseebamjid99
-</p>
-
+<div class="cards">
+<div class="card">
+📍 Islamabad, Pakistan<br>
+📧 haseebamjid99@gmail.com<br>
+📱 +92 311 5809080
 </div>
-
+</div>
 </section>
 
 <footer>
-
-<p>
 © 2026 Haseeb Amjid | Senior Unity Game Developer
-</p>
-
 </footer>
 
 </body>
